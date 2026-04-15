@@ -1,0 +1,24 @@
+==================================================
+        HOW TO START THIS APP ON A NEW PC
+==================================================
+
+Welcome! Follow these 3 incredibly simple steps to get your Purchase Request Management App running flawlessly on the new computer.
+
+STEP 1: INSTALL REQUIRED SOFTWARE
+Before clicking any files, you must install these two standard programs on the new PC:
+- Node.js (Download the basic "LTS" version from https://nodejs.org)
+- MySQL Server (Important: Make sure to write down the "root" password you create during the MySQL setup menu!)
+
+STEP 2: RUN THE SETUP WIZARD
+- Double-click the "Setup-New-PC.bat" file located in this folder.
+- It will open a black window and ask you for your MySQL password.
+- Type it in (if it asks for a username, it defaults to 'root').
+- Wait for it to say "SUCCESS!" and press any key to finish. 
+*(This automatically connects your database without you needing to do any stressful coding)*
+
+STEP 3: START THE APP!
+- Double-click the regular "Start-PRS-System.bat" file!
+- That's it! It will automatically download any updates, build the website, automatically create your database tables for the first time, and open the app perfectly in your web browser.
+
+IMPORTANT NOTE:
+Since you are starting entirely fresh on a brand new PC, the database will be completely empty. You will simply need to click "Sign Up" on the login screen to create your very first account.

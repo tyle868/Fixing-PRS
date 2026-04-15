@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// This app uses MySQL only. Set DATABASE_URL in .env (see .env.example).
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PREntry {
+  id          String   @id @default(cuid())
+  // Legacy fields (kept for old data)
+  description String?
+  activity    String?
+  amount      Float
+  endUser     String
+  // New columns requested for PR table
+  purchaseOrderNo   String?
+  purchaseRequestNo String?
+  remarks           String?
+
+  // Legacy column used by older versions of the app.
+  legacyPrNo String? @map("prNo")
+  status      String   // "Pending" | "Posted"
+  month       Int
+  year        Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([endUser])
+  @@index([month, year])
+  @@index([status])
+}
+
+model POEntry {
+  id          String   @id @default(cuid())
+  description String
+  activity    String
+  amount      Float
+  endUser     String
+  // New column. If existing rows don't have it yet, the API will backfill from legacyPoNo.
+  purchaseRequestNo String?
+
+  // Legacy column used by older versions of the app.
+  legacyPoNo String? @map("poNo")
+  month       Int
+  year        Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([endUser])
+  @@index([month, year])
+}
+
+model OfficeBudget {
+  office    String @id
+  budget    Float
+  updatedAt DateTime @updatedAt
+}
+
+model MonthlyPurchaseLimit {
+  year      Int
+  month     Int
+  prLimit   Float
+  poLimit   Float
+  updatedAt DateTime @updatedAt
+
+  @@id([year, month])
+}
+

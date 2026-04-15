@@ -1,0 +1,20 @@
+/* Sora: geometric sans fallback when Moonet is not installed or self-hosted */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
+
+/*
+ * Moonet (Pandeka Studio) is a commercial font — not on Google Fonts.
+ * - If Moonet is installed on the OS, local() will pick it up.
+ * - To self-host: add Moonet-Regular.woff2 (and Bold if needed) under src/assets/fonts/
+ *   and append a second @font-face below with url('./assets/fonts/Moonet-Regular.woff2').
+ */
+@font-face {
+  font-family: 'Moonet';
+  src: local('Moonet Regular'), local('Moonet'), local('Moonet-Regular');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading-moonet: 'Moonet', 'Sora', ui-sans-serif, system-ui, sans-serif;
+}
